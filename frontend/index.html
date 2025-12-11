@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <h1 class="text-3xl font-bold text-center mb-8 text-indigo-600">Attendance System</h1>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Registration Form -->
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">New Entry</h2>
+                <form id="attendanceForm" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-600 mb-1">Full Name</label>
+                        <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors" placeholder="e.g. John Doe">
+                    </div>
+                    <div>
+                        <label for="user_id" class="block text-sm font-medium text-gray-600 mb-1">User ID</label>
+                        <input type="text" id="user_id" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors" placeholder="e.g. 1001">
+                    </div>
+                    <div>
+                        <label for="status" class="block text-sm font-medium text-gray-600 mb-1">Status</label>
+                        <select id="status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                            <option value="Present">Present</option>
+                            <option value="Late">Late</option>
+                            <option value="Excused">Excused</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition-colors duration-200 transform active:scale-95">
+                        Register Attendance
+                    </button>
+                    <div id="statusMsg" class="text-center text-sm hidden"></div>
+                </form>
+            </div>
+
+            <!-- Attendance List -->
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-gray-700">Recent Records</h2>
+                    <button onclick="loadAttendance()" class="text-sm text-indigo-600 hover:text-indigo-800 underline">Refresh</button>
+                </div>
+                <div class="overflow-y-auto max-h-[500px] pr-2">
+                    <div id="attendanceList" class="space-y-3">
+                        <!-- Items will be injected here -->
+                        <div class="text-center text-gray-400 py-8">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
